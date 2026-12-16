@@ -184,6 +184,13 @@ describe('rate()', async () => {
     )
   })
 
+  await it('solves a loan with an immediate first payment', () => {
+    assertEqualApprox(
+      rate(20, -17500, 100000, 0, PaymentDueTime.Begin),
+      0.2060905389,
+    )
+  })
+
   await it('Should return NaN for infeasible solution', () => {
     assert.equal(rate(12, 400, 10000, 5000, PaymentDueTime.End), Number.NaN)
     assert.equal(rate(12, 400, 10000, 5000, PaymentDueTime.Begin), Number.NaN)
