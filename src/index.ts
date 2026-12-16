@@ -436,6 +436,21 @@ export function rate(
   maxIter = 100,
 ): number {
   let rn = guess
+  // With the first payment made now, the perpetuity rate on the remaining
+  // balance bounds a positive rate from above. Start there to avoid the -1 root.
+  if (
+    when === PaymentDueTime.Begin &&
+    fv === 0 &&
+    nper > 1 &&
+    pv + pmt !== 0 &&
+    guess >= 0
+  ) {
+    const upper = -pmt / (pv + pmt)
+    if (upper * (nper - 1) > 1 && guess < upper) {
+      rn = upper
+    }
+  }
+
   let iterator = 0
   let close = false
 
