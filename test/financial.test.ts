@@ -211,6 +211,13 @@ describe('irr()', async () => {
     assertEqualApprox(irr([-5, 10.5, 1, -8, 1]), 0.088598)
   })
 
+  await it('keeps the same rate when cash flows change units', () => {
+    // Doubling the investment in one period gives a 100% return at any scale.
+    for (const amount of [1, 1e-6, 1e-9]) {
+      assertEqualApprox(irr([-amount, 2 * amount]), 1)
+    }
+  })
+
   await it('calculates trailing zeroes correctly', () => {
     assertEqualApprox(irr([-5, 10.5, 1, -8, 1, 0, 0, 0]), 0.088598)
   })

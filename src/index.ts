@@ -563,7 +563,9 @@ export function irr(
       resultRate - resultValue / _irrResultDeriv(values, dates, resultRate)
     epsRate = Math.abs(newRate - resultRate)
     resultRate = newRate
-    contLoop = epsRate > tol && Math.abs(resultValue) > tol
+    // The NPV residual changes with the currency unit. Only the rate
+    // step is comparable to the requested rate tolerance.
+    contLoop = epsRate > tol
   } while (contLoop && ++iteration < maxIter)
 
   if (contLoop) {
