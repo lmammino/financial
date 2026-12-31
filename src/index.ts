@@ -729,6 +729,14 @@ function _gDivGp(
 ): number {
   const w = when === PaymentDueTime.Begin ? 1 : 0
 
+  if (r === 0) {
+    // ((1 + r)^n - 1) / r = n + n * (n - 1) * r / 2 + O(r^2).
+    // Payments in advance multiply this factor by (1 + r).
+    const g = y + x + p * n
+    const gp = n * x + p * n * ((n - 1) / 2 + w)
+    return g / gp
+  }
+
   const t1 = (r + 1) ** n
   const t2 = (r + 1) ** (n - 1)
   const g = y + t1 * x + (p * (t1 - 1) * (r * w + 1)) / r
