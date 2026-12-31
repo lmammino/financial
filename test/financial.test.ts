@@ -173,6 +173,24 @@ describe('pv()', async () => {
 })
 
 describe('rate()', async () => {
+  await it('accepts a zero starting guess for a nonzero rate', () => {
+    assertEqualApprox(rate(1, -110, 100, 0, PaymentDueTime.End, 0), 0.1)
+    assertEqualApprox(rate(1, -90, 100, 0, PaymentDueTime.End, 0), -0.1)
+  })
+
+  await it('finds a zero rate for either payment timing', () => {
+    assert.equal(rate(12, -100, 1200, 0, PaymentDueTime.End, 0), 0)
+    assert.equal(rate(12, -100, 1200, 0, PaymentDueTime.Begin, 0), 0)
+  })
+
+  await it('accounts for payments in advance in the first step at zero', () => {
+    // After the initial payment, 100 is outstanding for one period.
+    assertEqualApprox(
+      rate(1, -110, 210, -110, PaymentDueTime.Begin, 0, 1e-6, 2),
+      0.1,
+    )
+  })
+
   await it('calculates float when is end', () => {
     assertEqualApprox(rate(10, 0, -3500, 10000), 0.1106908)
   })
